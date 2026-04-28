@@ -23,16 +23,12 @@ public class StreamFlatMapSample {
 
         emailsFuncionariosBemPagos.forEach(System.out::println);
 
-//        List<String> emailsFuncionariosBemPagos = empresas.stream()
-//                .flatMap(empresa -> empresa.departamentos.stream())
-//                .flatMap(depto -> depto.funcionarios.stream())
-//                .filter(func -> func.salario > 2800)
-//                .map(Funcionario::salario)
-//                .flatMapToDouble(Double::doubleValue);
-
-//        DoubleStream todasNotas = notasPorMateria.stream()
-//                .flatMapToDouble(lista -> lista.stream()
-//                        .mapToDouble(Double::doubleValue));
+        double totalSalarios = empresas.stream()
+                .flatMap(empresa -> empresa.departamentos().stream())
+                .flatMap(departamento -> departamento.funcionarios().stream())
+                .mapToDouble(Funcionario::salario)
+                .reduce(0.0, Double::sum);
+        System.out.printf("total salarios: %s \n", totalSalarios);
 
     }
 
