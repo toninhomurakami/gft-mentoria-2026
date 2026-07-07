@@ -1,6 +1,19 @@
 # Compiled class file
 *.class
 
+# Other Java bytecode / native artifacts
+*.jmod
+*.jsa
+*.hprof
+
+# Build output directories (Maven / Gradle / javac -d)
+target/
+build/
+out/
+bin/
+classes/
+.gradle/
+
 # Log file
 *.log
 
